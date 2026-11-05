@@ -80,6 +80,12 @@ function getOrderedCategoryItems(category) {
 function getImageSrc(category, fileName) {
     const details = getCategoryDetails(category);
     if (!details || !fileName) return '';
+    return `${details.folder}/${fileName.replace(/\.[^.]+$/, '.webp')}`;
+}
+
+function getOriginalImageSrc(category, fileName) {
+    const details = getCategoryDetails(category);
+    if (!details || !fileName) return '';
     return `${details.folder}/${fileName}`;
 }
 
@@ -825,7 +831,7 @@ function displayItems(category = null) {
             card.onclick = () => loadCategory(cat);
 
             card.innerHTML = `
-                <img src="${getImageSrc(cat, coverFile)}" alt="${details.name}">
+                <img src="${getImageSrc(cat, coverFile)}" alt="${details.name}" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>${details.name}</h3>
                     <p>${details.description}</p>
@@ -900,7 +906,7 @@ function displayItems(category = null) {
             card.innerHTML = `
                 ${newArrivalBadge}
                 ${rentalBadge}
-                <img src="${imageSrc}" alt="${label}" style="cursor: pointer;">
+                <img src="${imageSrc}" alt="${label}" loading="lazy" decoding="async" style="cursor: pointer;">
                 <div class="card-overlay">
                     <h3>${label}</h3>
                     <p>${statusText}</p>
@@ -908,7 +914,7 @@ function displayItems(category = null) {
             `;
 
             if (!isRented) {
-                card.querySelector('img').addEventListener('click', () => openImageModal(imageSrc));
+                card.querySelector('img').addEventListener('click', () => openImageModal(getOriginalImageSrc(category, fileName)));
             } else {
                 card.style.opacity = '0.6';
             }

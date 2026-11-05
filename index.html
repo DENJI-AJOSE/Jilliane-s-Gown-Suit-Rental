@@ -31,7 +31,7 @@
     <!-- HERO SECTION -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <img src="Jilliane's Logo.png" alt="Jilliane's Gown & Suit Rental logo" class="hero-logo">
+            <img src="Jilliane's Logo.webp" alt="Jilliane's Gown & Suit Rental logo" class="hero-logo" fetchpriority="high" decoding="async">
             <h1>Elegance for Every Occasion</h1>
             <p>Explore our curated collection of elegant gowns and stylish suits for your unforgettable moments.</p>
             <div class="hero-btns">
@@ -53,7 +53,7 @@
 
         <div class="grid">
             <div class="card reveal" onclick="loadCategory('ball-gown')">
-                <img src="Ball Gown/B-0003.jpg" alt="Ball Gown">
+                <img src="Ball Gown/B-0007.webp" alt="Ball Gown" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Ball Gown</h3>
                     <p>Elegant gowns for formal events.</p>
@@ -61,7 +61,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('chubby')">
-                <img src="Chubby/C-0001.jpg" alt="Chubby">
+                <img src="Chubby/C-0002.webp" alt="Chubby" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Chubby</h3>
                     <p>Flattering styles for all sizes.</p>
@@ -69,7 +69,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('cocktail')">
-                <img src="Cocktail/J-0001.jpg" alt="Cocktail">
+                <img src="Cocktail/J-0001.webp" alt="Cocktail" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Cocktail</h3>
                     <p>Perfect for semi-formal occasions.</p>
@@ -77,7 +77,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('dresses')">
-                <img src="Dresses/D-0001.jpg" alt="Dresses">
+                <img src="Dresses/D-0001.webp" alt="Dresses" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Dresses</h3>
                     <p>Beautiful dresses for every special occasion.</p>
@@ -85,7 +85,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('filipiniana')">
-                <img src="Filipiniana/F-0001.jpg" alt="Filipiniana">
+                <img src="Filipiniana/F-0001.webp" alt="Filipiniana" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Filipiniana</h3>
                     <p>Timeless Filipiniana styles for special occasions.</p>
@@ -93,7 +93,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('kids')">
-                <img src="Kids/K-0001.jpg" alt="Kids">
+                <img src="Kids/K-0001.webp" alt="Kids" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Kids</h3>
                     <p>Adorable styles for little ones.</p>
@@ -101,7 +101,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('long-gown')">
-                <img src="Long Gown/20250618_160313.jpg" alt="Long Gown">
+                <img src="Long Gown/L-0124.webp" alt="Long Gown" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Long Gown</h3>
                     <p>Stunning floor-length gowns.</p>
@@ -109,7 +109,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('suit')">
-                <img src="Suit/S-0001.jpg" alt="Suit">
+                <img src="Suit/S-0001.webp" alt="Suit" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>Suit</h3>
                     <p>Classic and modern suits.</p>
@@ -117,7 +117,7 @@
             </div>
 
             <div class="card reveal" onclick="loadCategory('white-gown')">
-                <img src="White Gown/W-0001.jpg" alt="White Gown">
+                <img src="White Gown/W-0001.webp" alt="White Gown" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <h3>White Gown</h3>
                     <p>Beautiful white wedding gowns.</p>
@@ -131,7 +131,7 @@
     <section id="about" class="about">
         <div class="container about-wrapper">
             <div class="about-img reveal">
-                <img src="story photo.jpg" alt="Designer working">
+                <img src="story photo.webp" alt="Designer working" loading="lazy" decoding="async">
             </div>
             <div class="about-text reveal">
                 <h2>Our Story</h2>
@@ -160,7 +160,7 @@
             </div>
             <div class="store-media reveal">
                 <div class="store-preview-card">
-                    <video class="store-video" controls playsinline preload="metadata">
+                    <video class="store-video" controls playsinline preload="none">
                         <source src="Video shop.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -187,7 +187,7 @@
     <div id="image-modal" class="modal" style="display: none;">
         <div class="modal-content">
             <button onclick="closeImageModal()" class="modal-back">← Back</button>
-            <img id="modal-image" src="" alt="">
+            <img id="modal-image" src="" alt="" decoding="async">
         </div>
     </div>
 
