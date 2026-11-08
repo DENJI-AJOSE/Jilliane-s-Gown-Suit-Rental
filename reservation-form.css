@@ -1,0 +1,57 @@
+.reservation-generator-help {
+    margin: -8px 0 20px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.reservation-generator-section textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    resize: vertical;
+}
+
+.reservation-generator-section textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.reservation-generator-section input[readonly] {
+    background: #f4f1ec;
+}
+
+.reservation-form-actions {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.reservation-form-actions .admin-btn,
+.reservation-form-actions .admin-btn-cancel {
+    width: 100%;
+    margin-top: 0;
+}
+
+.reservation-form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.reservation-generator-status {
+    min-height: 1.4em;
+    margin: 12px 0 0;
+    color: #5c5c5c;
+    line-height: 1.45;
+}
+
+.reservation-generator-status.error {
+    color: #b42318;
+}
+
+.reservation-generator-status.success {
+    color: #027a48;
+}

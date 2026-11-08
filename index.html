@@ -13,6 +13,8 @@
     
     <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reservation-form.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
 </head>
 <body>
 
@@ -211,59 +213,216 @@
         </div>
     </div>
 
-    <!-- ADMIN PANEL MODAL -->
-    <div id="admin-modal" class="modal" style="display: none;">
-        <div class="admin-modal-content">
-            <button onclick="closeAdminPanel()" class="modal-back">× Close</button>
-            <div class="admin-panel">
-                <div class="admin-header">
-                    <h2>Admin Rental Management</h2>
-                    <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
-                </div>
-                
-                <div class="admin-section">
-                    <h3>Mark as Rented</h3>
-                    <form id="rental-form" onsubmit="addRental(event)">
-                        <div class="form-group">
-                            <label>Category:</label>
-                            <select id="rental-category" required>
-                                <option value="">Select Category</option>
-                                <option value="ball-gown">Ball Gown</option>
-                                <option value="chubby">Chubby</option>
-                                <option value="cocktail">Cocktail</option>
-                                <option value="dresses">Dresses</option>
-                                <option value="filipiniana">Filipiniana</option>
-                                <option value="kids">Kids</option>
-                                <option value="long-gown">Long Gown</option>
-                                <option value="suit">Suit</option>
-                                <option value="white-gown">White Gown</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Gown Code:</label>
-                            <select id="rental-item" required disabled>
-                                <option value="">Select category first</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Out Date (Pickup):</label>
-                            <input type="date" id="rental-out-date" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Return Date:</label>
-                            <input type="date" id="rental-date" required>
-                        </div>
-                        <button type="submit" class="admin-btn">Mark as Rented</button>
-                    </form>
-                </div>
-
-                <div class="admin-section">
-                    <h3>Current Rentals</h3>
-                    <div id="rental-list" class="rental-list">
-                        <p>No active rentals</p>
-                    </div>
-                </div>
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-modal" class="admin-dashboard-shell" style="display: none;">
+        <button id="admin-sidebar-backdrop" class="admin-sidebar-backdrop" type="button" aria-label="Close dashboard navigation"></button>
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+            <a class="admin-brand" href="#" aria-label="Jilliane's Admin Dashboard">
+                <img src="Jilliane's Logo.webp" alt="">
+                <span>
+                    <strong>Jilliane's</strong>
+                    <small>Gown &amp; Suit Rental</small>
+                </span>
+            </a>
+            <p class="admin-sidebar-label">WORKSPACE</p>
+            <nav class="admin-navigation" aria-label="Admin dashboard sections">
+                <button class="admin-nav-item active" type="button" data-admin-view="dashboard" aria-current="page">
+                    <span class="admin-nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span>
+                </button>
+                <button class="admin-nav-item" type="button" data-admin-view="rental-management">
+                    <span class="admin-nav-icon" aria-hidden="true">◇</span><span>Rental Management</span>
+                </button>
+                <button class="admin-nav-item" type="button" data-admin-view="reservation-form">
+                    <span class="admin-nav-icon" aria-hidden="true">▤</span><span>Reservation Form</span>
+                </button>
+                <button class="admin-nav-item" type="button" data-admin-view="view-rentals">
+                    <span class="admin-nav-icon" aria-hidden="true">▦</span><span>View Rentals</span>
+                </button>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <div class="admin-sidebar-note">Villa Castro<br>Pulong Gubat, Balagtas</div>
+                <button onclick="logoutAdmin()" class="admin-sidebar-logout" type="button">
+                    <span class="admin-nav-icon" aria-hidden="true">↪</span><span>Logout</span>
+                </button>
             </div>
+        </aside>
+
+        <div class="admin-workspace">
+            <header class="admin-topbar">
+                <button id="admin-sidebar-toggle" class="admin-sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="admin-sidebar">☰</button>
+                <div class="admin-topbar-heading">
+                    <p class="admin-eyebrow">JILLIANE'S GOWN &amp; SUIT RENTAL</p>
+                    <h1 id="admin-view-title">Dashboard</h1>
+                </div>
+                <div class="admin-topbar-account"><span class="admin-account-dot"></span> Admin workspace</div>
+            </header>
+
+            <main class="admin-main-scroll" id="admin-main-content">
+                <section class="admin-view-section active" id="admin-view-dashboard" data-admin-view-panel="dashboard" aria-labelledby="admin-dashboard-title">
+                    <div class="admin-welcome-card">
+                        <div>
+                            <p class="admin-eyebrow">ADMIN DASHBOARD</p>
+                            <h2 id="admin-dashboard-title">Welcome to your rental workspace</h2>
+                            <p>Manage gown and suit rentals, prepare reservation forms, and review your current rental list.</p>
+                        </div>
+                        <span class="admin-welcome-mark" aria-hidden="true">J</span>
+                    </div>
+                    <div class="admin-page-intro admin-quick-access-intro">
+                        <h2>Quick access</h2>
+                        <p>Choose a workspace to continue.</p>
+                    </div>
+                    <div class="admin-shortcut-grid">
+                        <button class="admin-shortcut-card" type="button" data-admin-view-link="rental-management">
+                            <span class="admin-shortcut-icon" aria-hidden="true">◇</span>
+                            <strong>Rental Management</strong>
+                            <span>Mark an item as rented and set pickup and return dates.</span>
+                            <span class="admin-shortcut-action">Open rental management <span aria-hidden="true">→</span></span>
+                        </button>
+                        <button class="admin-shortcut-card" type="button" data-admin-view-link="reservation-form">
+                            <span class="admin-shortcut-icon" aria-hidden="true">▤</span>
+                            <strong>Reservation Form</strong>
+                            <span>Generate and download the existing reservation document.</span>
+                            <span class="admin-shortcut-action">Open reservation form <span aria-hidden="true">→</span></span>
+                        </button>
+                        <button class="admin-shortcut-card" type="button" data-admin-view-link="view-rentals">
+                            <span class="admin-shortcut-icon" aria-hidden="true">▦</span>
+                            <strong>View Rentals</strong>
+                            <span>Review current rental entries and their scheduled dates.</span>
+                            <span class="admin-shortcut-action">View rental list <span aria-hidden="true">→</span></span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="admin-view-section" id="admin-view-rental-management" data-admin-view-panel="rental-management" aria-labelledby="rental-management-title" hidden>
+                    <div class="admin-page-intro">
+                        <p class="admin-eyebrow">RENTAL OPERATIONS</p>
+                        <h2 id="rental-management-title">Rental Management</h2>
+                        <p>Choose an item and set its pickup and return dates.</p>
+                    </div>
+                    <div class="admin-dashboard-card">
+                        <h3>Mark as Rented</h3>
+                        <form id="rental-form" onsubmit="addRental(event)">
+                            <div class="form-group">
+                                <label for="rental-category">Category</label>
+                                <select id="rental-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="ball-gown">Ball Gown</option>
+                                    <option value="chubby">Chubby</option>
+                                    <option value="cocktail">Cocktail</option>
+                                    <option value="dresses">Dresses</option>
+                                    <option value="filipiniana">Filipiniana</option>
+                                    <option value="kids">Kids</option>
+                                    <option value="long-gown">Long Gown</option>
+                                    <option value="suit">Suit</option>
+                                    <option value="white-gown">White Gown</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rental-item">Gown Code</label>
+                                <select id="rental-item" required disabled>
+                                    <option value="">Select category first</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="rental-out-date">Date of Pick-up</label>
+                                <input type="date" id="rental-out-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rental-date">Date of Return</label>
+                                <input type="date" id="rental-date" required>
+                            </div>
+                            <button type="submit" class="admin-btn">Mark as Rented</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="admin-view-section" id="admin-view-reservation-form" data-admin-view-panel="reservation-form" aria-labelledby="reservation-form-title" hidden>
+                    <div class="admin-page-intro">
+                        <p class="admin-eyebrow">CUSTOMER DOCUMENTS</p>
+                        <h2 id="reservation-form-title">Reservation Form</h2>
+                        <p>Prepare a customer copy using the existing reservation form template.</p>
+                    </div>
+                    <div class="admin-dashboard-card reservation-dashboard-card">
+                        <div class="admin-section reservation-generator-section">
+                            <h3>Reservation Form Generator</h3>
+                            <p class="reservation-generator-help">Enter the customer details, generate the document, then download it to print or save as PDF in Microsoft Word.</p>
+                            <form id="reservation-document-form">
+                                <div class="form-group">
+                                    <label for="reservation-date-today">Date Today</label>
+                                    <input id="reservation-date-today" name="dateToday" type="text" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-name">Name</label>
+                                    <input id="reservation-name" name="name" type="text" autocomplete="off" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-address">Address</label>
+                                    <textarea id="reservation-address" name="address" rows="2" autocomplete="off"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-cp-number">CP Number</label>
+                                    <input id="reservation-cp-number" name="cpNumber" type="tel" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-fb-account">FB Account</label>
+                                    <input id="reservation-fb-account" name="fbAccount" type="text" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-item">Item</label>
+                                    <input id="reservation-item" name="item" type="text" autocomplete="off" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-special-note">Special Note</label>
+                                    <textarea id="reservation-special-note" name="specialNote" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-date-needed">Date Needed</label>
+                                    <input id="reservation-date-needed" name="dateNeeded" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-fee">Reservation Fee</label>
+                                    <input id="reservation-fee" name="reservationFee" type="text" inputmode="decimal" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-pickup-date">Date of Pick-up</label>
+                                    <input id="reservation-pickup-date" name="pickupDate" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-return-date">Date of Return</label>
+                                    <input id="reservation-return-date" name="returnDate" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-total-due">Total Due Upon Pick-up</label>
+                                    <input id="reservation-total-due" name="totalDue" type="text" inputmode="decimal" autocomplete="off">
+                                </div>
+                                <div class="reservation-form-actions">
+                                    <button id="reservation-generate-button" type="submit" class="admin-btn">Generate Document</button>
+                                    <button id="reservation-download-button" type="button" class="admin-btn" disabled>Download DOCX</button>
+                                    <button id="reservation-clear-button" type="button" class="admin-btn-cancel">Clear Form</button>
+                                </div>
+                                <p id="reservation-generator-status" class="reservation-generator-status" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-view-section" id="admin-view-rentals" data-admin-view-panel="view-rentals" aria-labelledby="view-rentals-title" hidden>
+                    <div class="admin-page-intro">
+                        <p class="admin-eyebrow">RENTAL SCHEDULE</p>
+                        <h2 id="view-rentals-title">View Rentals</h2>
+                        <p>Review item codes, pickup dates, and return dates. Remove an entry when needed.</p>
+                    </div>
+                    <div class="admin-dashboard-card admin-rentals-card">
+                        <div class="admin-card-heading">
+                            <div><h3>Current Rentals</h3><p>Existing rental records</p></div>
+                            <span class="admin-card-accent" aria-hidden="true">✦</span>
+                        </div>
+                        <div id="rental-list" class="rental-list">
+                            <p>No active rentals</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </div>
     </div>
 
@@ -276,6 +435,11 @@
 
     <!-- External JavaScript -->
     <script src="script.js"></script>
+    <script src="vendor/docxtemplater-3.71.0.js"></script>
+    <script src="vendor/pizzip-3.2.0.js"></script>
+    <script src="vendor/pizzip-utils-3.2.0.js"></script>
+    <script src="reservation-form.js?v=20261108-1"></script>
+    <script src="admin-dashboard.js?v=20261108-1"></script>
 
 </body>
 </html>

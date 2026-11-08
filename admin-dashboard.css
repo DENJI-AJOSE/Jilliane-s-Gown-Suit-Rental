@@ -1,0 +1,198 @@
+/* Full-screen admin workspace. Selectors stay scoped so the public site is unaffected. */
+.admin-dashboard-shell {
+    --admin-blue-50: #f4f9fc;
+    --admin-blue-100: #eaf3f8;
+    --admin-blue-200: #d6e6ef;
+    --admin-blue-700: #4d7185;
+    --admin-ink: #263b48;
+    --admin-muted: #70818c;
+    --admin-gold: #D4AF37;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    color: var(--admin-ink);
+    background: linear-gradient(135deg, #f7fbfd 0%, #edf4f8 100%);
+    font-family: var(--font-body, 'Lato', sans-serif);
+}
+
+.admin-dashboard-shell *,
+.admin-dashboard-shell *::before,
+.admin-dashboard-shell *::after { box-sizing: border-box; }
+
+.admin-sidebar {
+    z-index: 3;
+    display: flex;
+    flex: 0 0 268px;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px 18px 20px;
+    background: rgba(255, 255, 255, .94);
+    border-right: 1px solid rgba(79, 113, 133, .13);
+    box-shadow: 8px 0 28px rgba(38, 59, 72, .035);
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 8px 24px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-brand img { width: 46px; height: 46px; object-fit: contain; }
+.admin-brand span { display: grid; gap: 3px; }
+.admin-brand strong { font-family: var(--font-heading, 'Cinzel', serif); font-size: 17px; letter-spacing: .035em; }
+.admin-brand small { color: var(--admin-muted); font-size: 11px; letter-spacing: .03em; }
+.admin-sidebar-label, .admin-eyebrow { color: var(--admin-blue-700); font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.admin-sidebar-label { margin: 10px 10px 12px; }
+.admin-dashboard-shell .admin-navigation {
+    position: static;
+    top: auto;
+    width: auto;
+    padding: 0;
+    display: grid;
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 7px;
+    z-index: auto;
+    transition: none;
+}
+
+.admin-nav-item, .admin-sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #526874;
+    background: transparent;
+    font: 700 14px/1.2 var(--font-body, 'Lato', sans-serif);
+    text-align: left;
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.admin-nav-item:hover, .admin-sidebar-logout:hover { color: var(--admin-ink); background: var(--admin-blue-50); }
+.admin-nav-item.active { color: #31586e; background: var(--admin-blue-100); border-color: rgba(77, 113, 133, .12); box-shadow: inset 3px 0 var(--admin-gold); }
+.admin-nav-icon { display: inline-grid; width: 21px; place-items: center; color: #66879a; font-size: 19px; }
+.admin-nav-item.active .admin-nav-icon { color: #a8861c; }
+.admin-sidebar-footer { display: grid; gap: 14px; margin-top: auto; padding-top: 22px; }
+.admin-sidebar-note { padding: 14px; border: 1px solid var(--admin-blue-200); border-radius: 10px; color: var(--admin-muted); background: var(--admin-blue-50); font-size: 12px; line-height: 1.65; }
+.admin-sidebar-logout { color: #806819; background: #fbf8ee; border-color: rgba(212, 175, 55, .22); }
+.admin-sidebar-logout .admin-nav-icon { color: #a8861c; }
+
+.admin-workspace { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.admin-topbar { z-index: 1; display: flex; flex: 0 0 auto; align-items: center; gap: 16px; min-height: 82px; padding: 14px clamp(22px, 4vw, 58px); background: rgba(255, 255, 255, .78); border-bottom: 1px solid rgba(79, 113, 133, .12); }
+.admin-topbar-heading { min-width: 0; }
+.admin-topbar-heading .admin-eyebrow { margin: 0 0 4px; font-size: 9px; }
+.admin-topbar-heading h1 { margin: 0; color: var(--admin-ink); font: 600 22px/1.25 var(--font-heading, 'Cinzel', serif); }
+.admin-topbar-account { display: flex; align-items: center; gap: 9px; margin-left: auto; color: var(--admin-muted); font-size: 12px; }
+.admin-account-dot { width: 8px; height: 8px; border-radius: 50%; background: #75a58d; box-shadow: 0 0 0 4px rgba(117, 165, 141, .13); }
+.admin-sidebar-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--admin-blue-200); border-radius: 9px; color: var(--admin-blue-700); background: #fff; font-size: 20px; cursor: pointer; }
+.admin-sidebar-backdrop { display: none; }
+
+.admin-main-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: clamp(22px, 4vw, 54px); overscroll-behavior: contain; }
+.admin-view-section { width: min(100%, 1120px); margin: 0 auto; }
+.admin-view-section[hidden] { display: none !important; }
+.admin-page-intro { margin: 0 0 22px; }
+.admin-page-intro .admin-eyebrow { margin: 0 0 8px; }
+.admin-page-intro h2 { margin: 0 0 7px; color: var(--admin-ink); font: 600 clamp(23px, 3vw, 30px)/1.25 var(--font-heading, 'Cinzel', serif); }
+.admin-page-intro > p:last-child { margin: 0; color: var(--admin-muted); font-size: 14px; line-height: 1.6; }
+.admin-welcome-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 210px; overflow: hidden; padding: clamp(26px, 5vw, 50px); border: 1px solid rgba(116, 155, 176, .22); border-radius: 18px; background: linear-gradient(115deg, #e8f3f8, #f8fbfc 72%); box-shadow: 0 15px 42px rgba(38, 59, 72, .06); }
+.admin-welcome-card .admin-eyebrow { margin: 0 0 12px; }
+.admin-welcome-card h2 { max-width: 620px; margin: 0 0 10px; color: var(--admin-ink); font: 600 clamp(25px, 3.5vw, 36px)/1.2 var(--font-heading, 'Cinzel', serif); }
+.admin-welcome-card p:last-child { max-width: 620px; margin: 0; color: #627783; font-size: 15px; line-height: 1.65; }
+.admin-welcome-mark { flex: 0 0 auto; display: grid; width: clamp(80px, 12vw, 140px); aspect-ratio: 1; place-items: center; border: 1px solid rgba(212, 175, 55, .48); border-radius: 50%; color: #b39430; font: 500 clamp(42px, 7vw, 70px)/1 var(--font-heading, 'Cinzel', serif); box-shadow: 0 0 0 13px rgba(255, 255, 255, .25), 0 0 0 14px rgba(212, 175, 55, .13); }
+.admin-quick-access-intro { margin-top: 34px; }
+.admin-quick-access-intro h2 { font-size: 21px; }
+.admin-quick-access-intro p { margin-top: 3px; }
+.admin-shortcut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.admin-shortcut-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 210px; padding: 22px; border: 1px solid rgba(79, 113, 133, .15); border-radius: 14px; color: var(--admin-ink); background: #fff; box-shadow: 0 8px 25px rgba(38, 59, 72, .045); text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.admin-shortcut-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, .55); box-shadow: 0 14px 30px rgba(38, 59, 72, .09); }
+.admin-shortcut-icon { display: grid; width: 40px; height: 40px; margin-bottom: 16px; place-items: center; border-radius: 11px; color: #8b711c; background: #fbf7e9; font-size: 22px; }
+.admin-shortcut-card strong { margin-bottom: 8px; font: 600 16px/1.3 var(--font-heading, 'Cinzel', serif); }
+.admin-shortcut-card > span:nth-of-type(2) { color: var(--admin-muted); font-size: 13px; line-height: 1.55; }
+.admin-shortcut-action { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: auto; padding-top: 17px; color: var(--admin-blue-700); font-size: 12px; font-weight: 800; }
+
+.admin-dashboard-card { padding: clamp(20px, 3vw, 34px); border: 1px solid rgba(79, 113, 133, .15); border-radius: 15px; background: #fff; box-shadow: 0 10px 32px rgba(38, 59, 72, .055); }
+.admin-dashboard-card > h3, .admin-card-heading h3 { margin: 0 0 22px; color: var(--admin-ink); font: 600 19px/1.35 var(--font-heading, 'Cinzel', serif); }
+.admin-dashboard-shell #rental-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; max-width: 900px; }
+.admin-dashboard-shell #rental-form .form-group, .admin-dashboard-shell #reservation-document-form .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.admin-dashboard-shell #rental-form label, .admin-dashboard-shell #reservation-document-form label { color: #425965; font-size: 13px; font-weight: 700; }
+.admin-dashboard-shell #rental-form input, .admin-dashboard-shell #rental-form select,
+.admin-dashboard-shell #reservation-document-form input, .admin-dashboard-shell #reservation-document-form select,
+.admin-dashboard-shell #reservation-document-form textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #d6e1e7; border-radius: 8px; color: #304651; background: #fff; font: 14px/1.4 var(--font-body, 'Lato', sans-serif); }
+.admin-dashboard-shell #reservation-document-form textarea { min-height: 82px; resize: vertical; }
+.admin-dashboard-shell #rental-form input:focus, .admin-dashboard-shell #rental-form select:focus,
+.admin-dashboard-shell #reservation-document-form input:focus, .admin-dashboard-shell #reservation-document-form select:focus,
+.admin-dashboard-shell #reservation-document-form textarea:focus { outline: 0; border-color: #83aabd; box-shadow: 0 0 0 3px rgba(112, 157, 179, .16); }
+.admin-dashboard-shell #rental-form button[type="submit"] { grid-column: 1 / -1; justify-self: start; min-width: 220px; margin: 2px 0 0; }
+.admin-dashboard-shell .admin-btn, .admin-dashboard-shell .admin-btn-cancel { min-height: 46px; padding: 11px 20px; border-radius: 8px; font: 700 13px/1.2 var(--font-body, 'Lato', sans-serif); cursor: pointer; }
+.admin-dashboard-shell .admin-btn { color: #fff; background: var(--admin-blue-700); }
+.admin-dashboard-shell .admin-btn:hover { background: #3d6074; }
+.admin-dashboard-shell .admin-btn-cancel { color: #75601d; border: 1px solid rgba(212, 175, 55, .44); background: #fffdf6; }
+
+.admin-dashboard-shell .reservation-generator-section { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.admin-dashboard-shell .reservation-generator-section h3 { margin-bottom: 9px; color: var(--admin-ink); font: 600 19px/1.35 var(--font-heading, 'Cinzel', serif); }
+.admin-dashboard-shell .reservation-generator-help { margin: 0 0 22px; color: var(--admin-muted); font-size: 13px; line-height: 1.6; }
+.admin-dashboard-shell #reservation-document-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.admin-dashboard-shell #reservation-document-form .reservation-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
+.admin-dashboard-shell #reservation-document-form .reservation-form-actions button { width: auto; min-width: 160px; }
+.admin-dashboard-shell .reservation-generator-status { grid-column: 1 / -1; }
+
+.admin-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.admin-card-heading h3 { margin: 0 0 4px; }
+.admin-card-heading p { margin: 0; color: var(--admin-muted); font-size: 13px; }
+.admin-card-accent { color: #b39430; font-size: 24px; }
+.admin-dashboard-shell .rental-list { display: grid; gap: 12px; max-height: none; overflow: visible; padding: 0; border: 0; background: transparent; }
+.admin-dashboard-shell .rental-list > p { margin: 0; padding: 24px; border: 1px dashed #cbdbe3; border-radius: 10px; color: var(--admin-muted); text-align: center; }
+.admin-dashboard-shell .rental-item { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-width: 0; padding: 19px 20px; border: 1px solid #e0e9ed; border-left: 4px solid var(--admin-gold); border-radius: 10px; background: #fcfeff; }
+.admin-dashboard-shell .rental-item-info { min-width: 0; color: #687c87; font-size: 13px; line-height: 1.65; }
+.admin-dashboard-shell .rental-item-info strong { display: block; margin-bottom: 3px; color: var(--admin-ink); font: 600 15px/1.4 var(--font-heading, 'Cinzel', serif); }
+.admin-dashboard-shell .rental-item-delete { flex: 0 0 auto; min-height: 38px; padding: 8px 14px; border: 1px solid #eadada; border-radius: 7px; color: #994b4b; background: #fffafa; font: 700 12px var(--font-body, 'Lato', sans-serif); cursor: pointer; }
+.admin-dashboard-shell .rental-item-delete:hover { background: #fbeded; }
+.admin-dashboard-shell button:focus-visible { outline: 3px solid rgba(212, 175, 55, .55); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+    .admin-sidebar { flex-basis: 235px; }
+    .admin-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-shortcut-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 680px) {
+    .admin-sidebar { position: absolute; inset: 0 auto 0 0; width: min(82vw, 300px); height: 100%; flex-basis: auto; transform: translateX(-103%); transition: transform .22s ease; }
+    .admin-dashboard-shell.sidebar-open .admin-sidebar { transform: translateX(0); }
+    .admin-sidebar-backdrop { position: absolute; inset: 0; z-index: 2; display: none; width: 100%; height: 100%; border: 0; background: rgba(26, 43, 53, .34); }
+    .admin-dashboard-shell.sidebar-open .admin-sidebar-backdrop { display: block; }
+    .admin-sidebar-toggle { display: inline-grid; flex: 0 0 42px; place-items: center; }
+    .admin-topbar { min-height: 70px; padding: 11px 16px; }
+    .admin-topbar-heading .admin-eyebrow { font-size: 8px; letter-spacing: .12em; }
+    .admin-topbar-heading h1 { font-size: 18px; }
+    .admin-topbar-account { display: none; }
+    .admin-main-scroll { padding: 20px 15px 30px; }
+    .admin-welcome-card { min-height: 0; padding: 25px 21px; }
+    .admin-welcome-mark { width: 58px; font-size: 32px; box-shadow: 0 0 0 7px rgba(255,255,255,.25), 0 0 0 8px rgba(212,175,55,.13); }
+    .admin-welcome-card h2 { font-size: 24px; }
+    .admin-welcome-card p:last-child { font-size: 13px; }
+    .admin-shortcut-grid { grid-template-columns: 1fr; }
+    .admin-shortcut-card, .admin-shortcut-card:last-child { grid-column: auto; min-height: 175px; }
+    .admin-dashboard-shell #rental-form, .admin-dashboard-shell #reservation-document-form { grid-template-columns: 1fr; }
+    .admin-dashboard-shell #rental-form button[type="submit"], .admin-dashboard-shell #reservation-document-form .reservation-form-actions { grid-column: 1; }
+    .admin-dashboard-shell #reservation-document-form .reservation-form-actions { display: grid; }
+    .admin-dashboard-shell #reservation-document-form .reservation-form-actions button { width: 100%; }
+    .admin-dashboard-shell .rental-item { align-items: flex-start; padding: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-dashboard-shell *, .admin-dashboard-shell *::before, .admin-dashboard-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
