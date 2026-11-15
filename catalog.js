@@ -3,21 +3,21 @@ window.GOWN_CATALOG = {
     newArrivalDays: 5,
     newArrivals: {
         'ball-gown': {
-            'B-0317.jpg' : '2026-11-07'
+            'B-0318.jpg' : '2026-11-15'
         },
         'chubby': {
-            'C-0139.jpg' : '2026-11-07',
-            'C-0140.jpg' : '2026-11-07',
-            'C-0141.jpg' : '2026-11-07',
-            'C-0142.jpg' : '2026-11-07',
-            'C-0143.jpg' : '2026-11-07',
-            'C-0144.jpg' : '2026-11-07'
+            'C-0145.jpg' : '2026-11-15',
+            'C-0146.jpg' : '2026-11-15',
+            'C-0147.jpg' : '2026-11-15',
+            'C-0148.jpg' : '2026-11-15',
+            'C-0149.jpg' : '2026-11-15'
         },
         'cocktail': {
 
         },
         'dresses': {
-
+            'D-0061.jpg' : '2026-11-15',
+            'D-0062.jpg' : '2026-11-15'
         },
         'filipiniana': {
  
@@ -26,10 +26,7 @@ window.GOWN_CATALOG = {
            
         },
         'long-gown': {
-            'L-0126.jpg' : '2026-11-07',
-            'L-0127.jpg' : '2026-11-07',
-            'L-0128.jpg' : '2026-11-07',
-            'L-0130.jpg' : '2026-11-07'
+            'L-0131.jpg' : '2026-11-15'
         },
         'suit': {    
 
@@ -79,7 +76,7 @@ window.GOWN_CATALOG = {
                 'B-0290.jpg', 'B-0291.jpg', 'B-0292.jpg', 'B-0293.jpg', 'B-0294.jpg', 'B-0295.jpg', 'B-0296.jpg', 'B-0297.jpg', 
                 'B-0298.jpg', 'B-0299.jpg', 'B-0300.jpg', 'B-0301.jpg', 'B-0302.jpg', 'B-0303.jpg', 'B-0304.jpg', 'B-0305.jpg', 
                 'B-0306.jpg', 'B-0307.jpg', 'B-0309.jpg', 'B-0310.jpg', 'B-0311.jpg', 'B-0312.jpg', 'B-0313.jpg', 'B-0314.jpg', 
-                'B-0315.jpg', 'B-0316.jpg', 'B-0317.jpg'
+                'B-0315.jpg', 'B-0316.jpg', 'B-0317.jpg', 'B-0318.jpg'
             ]
         },
         'chubby': {
@@ -103,7 +100,8 @@ window.GOWN_CATALOG = {
                 'C-0117.jpg', 'C-0118.jpg', 'C-0119.jpg', 'C-0120.jpg', 'C-0121.jpg', 'C-0122.jpg', 'C-0123.jpg', 'C-0124.jpg',
                 'C-0125.jpg', 'C-0126.jpg', 'C-0127.jpg', 'C-0128.jpg', 'C-0129.jpg', 'C-0130.jpg', 'C-0131.jpg', 'C-0132.jpg',
                 'C-0133.jpg', 'C-0134.jpg', 'C-0135.jpg', 'C-0136.jpg', 'C-0137.jpg', 'C-0138.jpg', 'C-0139.jpg', 'C-0140.jpg',
-                'C-0141.jpg', 'C-0142.jpg', 'C-0143.jpg', 'C-0144.jpg'
+                'C-0141.jpg', 'C-0142.jpg', 'C-0143.jpg', 'C-0144.jpg', 'C-0145.jpg', 'C-0146.jpg', 'C-0147.jpg', 'C-0148.jpg', 
+                'C-0149.jpg'
             ]
         },
         'cocktail': {
@@ -132,7 +130,8 @@ window.GOWN_CATALOG = {
                 'D-0025.jpg', 'D-0026.jpg', 'D-0027.jpg', 'D-0028.jpg', 'D-0029.jpg', 'D-0030.jpg', 'D-0031.jpg', 'D-0032.jpg',
                 'D-0033.jpg', 'D-0034.jpg', 'D-0035.jpg', 'D-0036.jpg', 'D-0037.jpg', 'D-0038.jpg', 'D-0039.jpg', 'D-0040.jpg',
                 'D-0041.jpg', 'D-0042.jpg', 'D-0043.jpg', 'D-0044.jpg', 'D-0045.jpg', 'D-0046.jpg', 'D-0047.jpg', 'D-0048.jpg',
-                'D-0050.jpg', 'D-0051.jpg', 'D-0052.jpg', 'D-0053.jpg', 'D-0054.jpg', 'D-0055.jpg', 'D-0056.jpg', 'D-0057.jpg'
+                'D-0050.jpg', 'D-0051.jpg', 'D-0052.jpg', 'D-0053.jpg', 'D-0054.jpg', 'D-0055.jpg', 'D-0056.jpg', 'D-0057.jpg',
+                'D-0061.jpg', 'D-0062.jpg'
             ]
         },
         'filipiniana': {
@@ -183,7 +182,7 @@ window.GOWN_CATALOG = {
                 'L-0105.jpg', 'L-0106.jpg', 'L-0107.jpg', 'L-0108.jpg', 'L-0109.jpg', 'L-0110.jpg', 'L-0111.jpg', 'L-0112.jpg',
                 'L-0113.jpg', 'L-0114.jpg', 'L-0115.jpg', 'L-0116.jpg', 'L-0117.jpg', 'L-0118.jpg', 'L-0119.jpg', 'L-0120.jpg',
                 'L-0121.jpg', 'L-0122.jpg', 'L-0123.jpg', 'L-0124.jpg', 'L-0125.jpg', 'L-0126.jpg', 'L-0127.jpg', 'L-0128.jpg',
-                'L-0129.jpg', 'L-0130.jpg'
+                'L-0129.jpg', 'L-0130.jpg', 'L-0131.jpg'
             ]
         },
         'suit': {
