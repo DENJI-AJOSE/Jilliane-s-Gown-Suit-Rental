@@ -1,0 +1,55 @@
+.registration-generator-mode { min-height: 0; margin: 0 0 14px; color: #8b711c; font-size: 13px; font-weight: 700; }
+.registration-generator-mode:empty { display: none; }
+.registration-generator-mode.error, .registration-history-status.error, .registration-void-error, .registration-audit-content .error { color: #a33f3f; }
+.registration-history-card { margin-top: 24px; }
+.registration-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+.registration-history-heading h3 { margin: 0 0 5px; color: var(--admin-ink); font: 600 19px/1.35 var(--font-heading, 'Cinzel', serif); }
+.registration-history-heading p { margin: 0; color: var(--admin-muted); font-size: 13px; line-height: 1.5; }
+.registration-history-heading button { flex: 0 0 auto; }
+.registration-history-status { min-height: 1.4em; margin: 8px 0 12px; color: var(--admin-muted); font-size: 12px; }
+.registration-history-list { display: grid; gap: 12px; }
+.registration-history-empty { margin: 0; padding: 22px; border: 1px dashed #cbdbe3; border-radius: 10px; color: var(--admin-muted); text-align: center; }
+.registration-history-item { min-width: 0; padding: 18px; border: 1px solid #e0e9ed; border-radius: 11px; background: #fcfeff; }
+.registration-history-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.registration-history-item-top > div { display: grid; gap: 4px; }
+.registration-history-number { color: var(--admin-ink); font: 700 15px/1.35 var(--font-heading, 'Cinzel', serif); }
+.registration-history-renter { color: #506874; font-size: 14px; font-weight: 700; }
+.registration-status { flex: 0 0 auto; padding: 5px 9px; border-radius: 20px; color: #336d53; background: #e9f5ee; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.registration-status-void { color: #984848; background: #faecec; }
+.registration-status-reprinted { color: #7d681e; background: #fbf5de; }
+.registration-history-item-name { margin: 12px 0 9px; color: var(--admin-ink); font-size: 13px; font-weight: 700; }
+.registration-history-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--admin-muted); font-size: 11px; line-height: 1.5; }
+.registration-void-reason { flex-basis: 100%; color: #984848; }
+.registration-history-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.registration-history-actions button { min-height: 36px !important; padding: 8px 13px !important; font-size: 12px !important; }
+.registration-history-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.registration-audit-details { margin-top: 13px; padding-top: 11px; border-top: 1px solid #e4ecef; color: var(--admin-blue-700); font-size: 12px; }
+.registration-audit-details summary { cursor: pointer; font-weight: 700; }
+.registration-audit-content { padding-top: 7px; }
+.registration-audit-line, .registration-audit-content > p { margin: 7px 0; color: var(--admin-muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.registration-version-snapshot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #d8e4e9; }
+.registration-data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 10px 0; }
+.registration-data-grid > div { min-width: 0; }
+.registration-data-grid dt { color: #647b87; font-size: 10px; font-weight: 700; }
+.registration-data-grid dd { margin: 2px 0 0; color: #344d5a; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.registration-void-dialog { width: min(94vw, 480px); max-width: 480px; padding: 0; border: 1px solid #dce7ec; border-radius: 14px; color: var(--admin-ink, #263b48); background: #fff; box-shadow: 0 22px 70px rgba(25, 48, 62, .25); }
+.registration-void-dialog::backdrop { background: rgba(28, 45, 55, .48); }
+.registration-void-dialog form { padding: 28px; }
+.registration-void-dialog .admin-eyebrow { margin: 0 0 8px; }
+.registration-void-dialog h2 { margin: 0 0 10px; font: 600 21px/1.35 var(--font-heading, 'Cinzel', serif); }
+.registration-void-dialog form > p:not(.admin-eyebrow):not(.registration-void-error) { margin: 0 0 18px; color: var(--admin-muted, #70818c); font-size: 13px; line-height: 1.55; }
+.registration-void-dialog label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+.registration-void-dialog textarea { width: 100%; padding: 11px 12px; border: 1px solid #d6e1e7; border-radius: 8px; font: 14px/1.5 var(--font-body, 'Lato', sans-serif); resize: vertical; }
+.registration-void-error { min-height: 1.3em; margin: 7px 0 0; font-size: 12px; }
+.registration-void-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
+.registration-void-dialog .admin-btn, .registration-void-dialog .admin-btn-cancel { min-height: 42px; padding: 10px 15px; border-radius: 8px; font: 700 13px/1.2 var(--font-body, 'Lato', sans-serif); cursor: pointer; }
+.registration-void-dialog .admin-btn { border: 0; color: #fff; background: #4d7185; }
+.registration-void-dialog .admin-btn-cancel { border: 1px solid #d6e6ef; color: #526874; background: #fff; }
+
+@media (max-width: 680px) {
+    .registration-history-heading { align-items: flex-start; }
+    .registration-history-item { padding: 14px; }
+    .registration-void-dialog form { padding: 22px; }
+    .registration-data-grid { grid-template-columns: 1fr; }
+}

@@ -65,7 +65,10 @@
         });
 
         const dashboardObserver = new MutationObserver(function () {
-            if (shell.style.display === 'flex') showView('dashboard');
+            if (shell.style.display === 'flex') {
+                showView('dashboard');
+                window.JillianeRegistrationSystem?.refreshHistory();
+            }
         });
         dashboardObserver.observe(shell, { attributes: true, attributeFilter: ['style'] });
     });

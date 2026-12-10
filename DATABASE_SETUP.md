@@ -74,4 +74,8 @@ hiddenItems: {
 
 That removes the gown from the website display and admin dropdown, but keeps the original catalog order stable behind the scenes.
 
+## 8. Registration numbering and history
+
+To enable shared registration numbers, correction history, reprints, and voiding, follow [REGISTRATION_SETUP.md](REGISTRATION_SETUP.md). That setup runs a separate migration and authorizes each registration admin account with a trusted Supabase Auth app metadata claim.
+
 If you already have reservations from before this change, run the latest [supabase-schema.sql](C:\Github\jillianes-gown-suit-rental-website\Jilliane's Gown & Suit Rental\supabase-schema.sql), make sure the catalog order is correct, then log in as admin once. The website will fill in missing gown codes for old reservations.

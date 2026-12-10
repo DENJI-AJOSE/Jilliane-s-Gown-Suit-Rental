@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="reservation-form.css">
     <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="registration-system.css">
 </head>
 <body>
 
@@ -346,6 +347,7 @@
                         <div class="admin-section reservation-generator-section">
                             <h3>Reservation Form Generator</h3>
                             <p class="reservation-generator-help">Enter the customer details, generate the document, then download it to print or save as PDF in Microsoft Word.</p>
+                            <p id="registration-generator-mode" class="registration-generator-mode" role="status" aria-live="polite"></p>
                             <form id="reservation-document-form">
                                 <div class="form-group">
                                     <label for="reservation-date-today">Date Today</label>
@@ -404,6 +406,16 @@
                             </form>
                         </div>
                     </div>
+                    <div class="admin-dashboard-card registration-history-card">
+                        <div class="registration-history-heading">
+                            <div><h3>Registration History</h3><p>Shared registration records, reprints, corrections, and voids.</p></div>
+                            <button id="registration-history-refresh" class="admin-btn-cancel" type="button">Refresh</button>
+                        </div>
+                        <p id="registration-history-status" class="registration-history-status" role="status" aria-live="polite"></p>
+                        <div id="registration-history-list" class="registration-history-list">
+                            <p>Sign in as an authorized registration admin to load records.</p>
+                        </div>
+                    </div>
                 </section>
 
                 <section class="admin-view-section" id="admin-view-rentals" data-admin-view-panel="view-rentals" aria-labelledby="view-rentals-title" hidden>
@@ -426,6 +438,21 @@
         </div>
     </div>
 
+    <dialog id="registration-void-dialog" class="registration-void-dialog" aria-labelledby="registration-void-title">
+        <form id="registration-void-form" method="dialog">
+            <p class="admin-eyebrow">REGISTRATION CONTROL</p>
+            <h2 id="registration-void-title">Void Registration <span id="registration-void-number"></span></h2>
+            <p>This number will stay in the history and cannot be reused. Enter the reason to continue.</p>
+            <label for="registration-void-reason">Reason for voiding</label>
+            <textarea id="registration-void-reason" rows="3" required maxlength="1000"></textarea>
+            <p id="registration-void-error" class="registration-void-error" role="alert"></p>
+            <div class="registration-void-actions">
+                <button id="registration-void-cancel" class="admin-btn-cancel" type="button">Cancel</button>
+                <button id="registration-void-confirm" class="admin-btn" type="submit">Confirm Void</button>
+            </div>
+        </form>
+    </dialog>
+
     <!-- ADMIN BUTTON (Hidden, activate with keyboard shortcut) -->
     <button id="admin-trigger" onclick="openAdminPanel()" style="display: none;"></button>
 
@@ -438,7 +465,8 @@
     <script src="vendor/docxtemplater-3.71.0.js"></script>
     <script src="vendor/pizzip-3.2.0.js"></script>
     <script src="vendor/pizzip-utils-3.2.0.js"></script>
-    <script src="reservation-form.js?v=20261108-1"></script>
+    <script src="reservation-form.js?v=20261211-1"></script>
+    <script src="registration-system.js?v=20261211-1"></script>
     <script src="admin-dashboard.js?v=20261108-1"></script>
 
 </body>
