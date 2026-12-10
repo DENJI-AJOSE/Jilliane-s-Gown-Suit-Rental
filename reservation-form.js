@@ -160,6 +160,7 @@
         const form = document.getElementById('reservation-document-form');
         const generateButton = document.getElementById('reservation-generate-button');
         if (!form || !form.reportValidity()) return;
+        const data = collectReservationData(form);
         clearGeneratedDocument();
         generateButton.disabled = true;
         const clearButton = document.getElementById('reservation-clear-button');
@@ -167,7 +168,6 @@
         form.querySelectorAll('input, textarea').forEach(field => { field.disabled = true; });
         setStatus('Reserving the registration number and preparing the document…');
         try {
-            const data = collectReservationData(form);
             const correctingCurrentRegistration = correctionMode;
             const record = await reserveOrCorrectRegistration(data);
             activeRegistrationId = record.id;
