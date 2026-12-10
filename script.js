@@ -84,9 +84,7 @@ function getImageSrc(category, fileName) {
 }
 
 function getOriginalImageSrc(category, fileName) {
-    const details = getCategoryDetails(category);
-    if (!details || !fileName) return '';
-    return `${details.folder}/${fileName}`;
+    return getImageSrc(category, fileName);
 }
 
 function getDisplayLabel(fileName) {

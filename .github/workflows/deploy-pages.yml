@@ -1,0 +1,65 @@
+name: Deploy static website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble website files without source JPGs
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp index.html style.css admin-dashboard.css admin-dashboard.js \
+            reservation-form.css reservation-form.js \
+            registration-system.css registration-system.js \
+            catalog.js script.js db-config.js favicon.svg "Web Logo.png" CNAME _site/
+          cp "Video shop.mp4" reservation-form-template.docx _site/
+          cp -R vendor _site/vendor
+
+          find . -type f -name '*.webp' -not -path './.git/*' -print0 |
+            while IFS= read -r -d '' asset; do
+              destination="_site/${asset#./}"
+              mkdir -p "$(dirname "$destination")"
+              cp "$asset" "$destination"
+            done
+
+          touch _site/.nojekyll
+          du -sh _site
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
