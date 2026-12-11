@@ -45,7 +45,7 @@
         const response = await fetch(`${restBase}/${path}`, { headers: adminHeaders() });
         const payload = await response.json().catch(() => null);
         if (!response.ok) {
-            throw new Error(payload?.message || `Unable to load registration history (${response.status}).`);
+            throw new Error(payload?.message || `Unable to load reservation history (${response.status}).`);
         }
         return payload;
     }
@@ -69,7 +69,7 @@
 
     function appendDataFields(container, data) {
         const labels = {
-            dateToday: 'Registration date', name: 'Renter', address: 'Address', cpNumber: 'CP number',
+            dateToday: 'Reservation date', name: 'Renter', address: 'Address', cpNumber: 'CP number',
             fbAccount: 'Facebook account', item: 'Item', specialNote: 'Special note', dateNeeded: 'Date needed',
             reservationFee: 'Reservation fee', pickupDate: 'Pick-up date', returnDate: 'Return date', totalDue: 'Total due upon pick-up'
         };
@@ -97,7 +97,7 @@
         const details = document.createElement('details');
         details.className = 'registration-audit-details';
         const summary = document.createElement('summary');
-        summary.textContent = 'Registration details and history';
+        summary.textContent = 'Reservation details and history';
         const content = document.createElement('div');
         content.className = 'registration-audit-content';
         details.append(summary, content);
@@ -146,7 +146,7 @@
         top.className = 'registration-history-item-top';
         const identity = document.createElement('div');
         identity.append(
-            createText('strong', 'registration-history-number', `Registration No. ${formatNumber(record.registration_number)}`),
+            createText('strong', 'registration-history-number', `Ref#${formatNumber(record.registration_number)}`),
             createText('span', 'registration-history-renter', record.data?.name || 'Unnamed renter')
         );
         const state = createText('span', `registration-status registration-status-${record.status}`, record.status.toUpperCase());
@@ -188,7 +188,24 @@
         const voidButton = createText('button', 'admin-btn-cancel', 'Void');
         voidButton.type = 'button'; voidButton.disabled = voided;
         voidButton.addEventListener('click', function () { openVoidDialog(record); });
-        actions.append(reprint, correct, voidButton);
+        const deleteButton = createText('button', 'reservation-history-delete', 'Delete');
+        deleteButton.type = 'button';
+        deleteButton.setAttribute('aria-label', `Delete reservation Ref#${formatNumber(record.registration_number)} for ${record.data?.name || 'unnamed renter'}`);
+        deleteButton.addEventListener('click', async function () {
+            const number = formatNumber(record.registration_number);
+            const confirmed = window.confirm(`Permanently delete reservation Ref#${number} and all its saved versions and activity history? This cannot be undone. The reference number will not be reused.`);
+            if (!confirmed) return;
+            deleteButton.disabled = true;
+            try {
+                await window.JillianeRegistrationSystem.delete(record.id);
+                setStatus(`Reservation Ref#${number} deleted. Its reference number will not be reused.`);
+                await refreshHistory();
+            } catch (error) {
+                setStatus(error.message, true);
+                deleteButton.disabled = false;
+            }
+        });
+        actions.append(reprint, correct, voidButton, deleteButton);
         card.append(top, item, meta, actions);
         renderAuditPanel(card, record);
         return card;
@@ -197,20 +214,20 @@
     async function refreshHistory() {
         if (!list) return;
         if (refreshButton) refreshButton.disabled = true;
-        setStatus('Loading shared registration history…');
+        setStatus('Loading shared reservation history…');
         try {
             const records = await loadAllRegistrations();
             list.replaceChildren();
             if (!records.length) {
-                list.append(createText('p', 'registration-history-empty', 'No registrations have been generated yet.'));
+                list.append(createText('p', 'registration-history-empty', 'No reservations have been generated yet.'));
             } else {
                 records.forEach(record => list.append(renderRegistration(record)));
             }
-            setStatus(`${records.length} registration${records.length === 1 ? '' : 's'} loaded.`);
+            setStatus(`${records.length} reservation${records.length === 1 ? '' : 's'} loaded.`);
         } catch (error) {
             setStatus(error.message, true);
             list.replaceChildren(createText('p', 'registration-history-empty',
-                'Unable to load registration history. Confirm that the SQL setup is complete and this admin account has the registration_admin claim.'));
+                'Unable to load reservation history. Confirm that the SQL setup is complete and this admin account has the registration_admin claim.'));
         } finally {
             if (refreshButton) refreshButton.disabled = false;
         }
@@ -260,6 +277,7 @@
             p_registration_id: id, p_data: data, p_request_id: requestId
         }),
         reprint: id => rpc('reprint_registration', { p_registration_id: id }),
+        delete: id => rpc('delete_registration', { p_registration_id: id }),
         markGenerated: (id, expectedVersion) => rpc('mark_registration_generated', {
             p_registration_id: id, p_expected_version: expectedVersion
         }),

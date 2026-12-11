@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="reservation-form.css">
     <link rel="stylesheet" href="admin-dashboard.css">
-    <link rel="stylesheet" href="registration-system.css?v=20261211-2">
+    <link rel="stylesheet" href="registration-system.css?v=20261211-3">
 </head>
 <body>
 
@@ -236,6 +236,9 @@
                 <button class="admin-nav-item" type="button" data-admin-view="reservation-form">
                     <span class="admin-nav-icon" aria-hidden="true">▤</span><span>Reservation Form</span>
                 </button>
+                <button class="admin-nav-item" type="button" data-admin-view="reservation-history">
+                    <span class="admin-nav-icon" aria-hidden="true">▣</span><span>Reservation History</span>
+                </button>
                 <button class="admin-nav-item" type="button" data-admin-view="view-rentals">
                     <span class="admin-nav-icon" aria-hidden="true">▦</span><span>View Rentals</span>
                 </button>
@@ -284,6 +287,12 @@
                             <strong>Reservation Form</strong>
                             <span>Generate and download the existing reservation document.</span>
                             <span class="admin-shortcut-action">Open reservation form <span aria-hidden="true">→</span></span>
+                        </button>
+                        <button class="admin-shortcut-card" type="button" data-admin-view-link="reservation-history">
+                            <span class="admin-shortcut-icon" aria-hidden="true">▣</span>
+                            <strong>Reservation History</strong>
+                            <span>Find, reprint, correct, void, or delete completed reservation records.</span>
+                            <span class="admin-shortcut-action">Open reservation history <span aria-hidden="true">→</span></span>
                         </button>
                         <button class="admin-shortcut-card" type="button" data-admin-view-link="view-rentals">
                             <span class="admin-shortcut-icon" aria-hidden="true">▦</span>
@@ -354,19 +363,19 @@
                                     <input id="reservation-date-today" name="dateToday" type="text" readonly>
                                 </div>
                                 <div class="form-group">
-                                    <label for="reservation-name">Name</label>
+                                    <label class="customer-entry-label" for="reservation-name">Name <span class="customer-entry-indicator"><span aria-hidden="true"></span>Customer fills in</span></label>
                                     <input id="reservation-name" name="name" type="text" autocomplete="off" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="reservation-address">Address</label>
+                                    <label class="customer-entry-label" for="reservation-address">Address <span class="customer-entry-indicator"><span aria-hidden="true"></span>Customer fills in</span></label>
                                     <textarea id="reservation-address" name="address" rows="2" autocomplete="off"></textarea>
                                 </div>
                                 <div class="form-group">
-                                    <label for="reservation-cp-number">CP Number</label>
+                                    <label class="customer-entry-label" for="reservation-cp-number">CP Number <span class="customer-entry-indicator"><span aria-hidden="true"></span>Customer fills in</span></label>
                                     <input id="reservation-cp-number" name="cpNumber" type="tel" autocomplete="off">
                                 </div>
                                 <div class="form-group">
-                                    <label for="reservation-fb-account">FB Account</label>
+                                    <label class="customer-entry-label" for="reservation-fb-account">FB Account <span class="customer-entry-indicator"><span aria-hidden="true"></span>Customer fills in</span></label>
                                     <input id="reservation-fb-account" name="fbAccount" type="text" autocomplete="off">
                                 </div>
                                 <div class="form-group">
@@ -406,14 +415,22 @@
                             </form>
                         </div>
                     </div>
+                </section>
+
+                <section class="admin-view-section" id="admin-view-reservation-history" data-admin-view-panel="reservation-history" aria-labelledby="reservation-history-title" hidden>
+                    <div class="admin-page-intro">
+                        <p class="admin-eyebrow">CUSTOMER RECORDS</p>
+                        <h2 id="reservation-history-title">Reservation History</h2>
+                        <p>Review reservation documents and their reprint, correction, and void history. Delete a record when it is no longer needed.</p>
+                    </div>
                     <div class="admin-dashboard-card registration-history-card">
                         <div class="registration-history-heading">
-                            <div><h3>Registration History</h3><p>Shared registration records, reprints, corrections, and voids.</p></div>
+                            <div><h3>Reservation History</h3><p>Shared reservation records, reprints, corrections, and voids.</p></div>
                             <button id="registration-history-refresh" class="admin-btn-cancel" type="button">Refresh</button>
                         </div>
                         <p id="registration-history-status" class="registration-history-status" role="status" aria-live="polite"></p>
                         <div id="registration-history-list" class="registration-history-list">
-                            <p>Sign in as an authorized registration admin to load records.</p>
+                            <p>Sign in as an authorized admin to load reservations.</p>
                         </div>
                     </div>
                 </section>
@@ -440,8 +457,8 @@
 
     <dialog id="registration-void-dialog" class="registration-void-dialog" aria-labelledby="registration-void-title">
         <form id="registration-void-form" method="dialog">
-            <p class="admin-eyebrow">REGISTRATION CONTROL</p>
-            <h2 id="registration-void-title">Void Registration <span id="registration-void-number"></span></h2>
+            <p class="admin-eyebrow">RESERVATION CONTROL</p>
+            <h2 id="registration-void-title">Void Reservation <span id="registration-void-number"></span></h2>
             <p>This number will stay in the history and cannot be reused. Enter the reason to continue.</p>
             <label for="registration-void-reason">Reason for voiding</label>
             <textarea id="registration-void-reason" rows="3" required maxlength="1000"></textarea>
@@ -466,8 +483,8 @@
     <script src="vendor/pizzip-3.2.0.js"></script>
     <script src="vendor/pizzip-utils-3.2.0.js"></script>
     <script src="reservation-form.js?v=20261211-2"></script>
-    <script src="registration-system.js?v=20261211-1"></script>
-    <script src="admin-dashboard.js?v=20261108-1"></script>
+    <script src="registration-system.js?v=20261211-3"></script>
+    <script src="admin-dashboard.js?v=20261211-2"></script>
 
 </body>
 </html>

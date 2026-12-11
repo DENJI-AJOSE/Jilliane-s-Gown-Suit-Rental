@@ -39,6 +39,7 @@
             const main = document.getElementById('admin-main-content');
             if (main) main.scrollTop = 0;
             closeSidebar();
+            if (name === 'reservation-history') window.JillianeRegistrationSystem?.refreshHistory();
         }
 
         navItems.forEach(function (item) {

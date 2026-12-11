@@ -116,7 +116,7 @@
 .admin-quick-access-intro { margin-top: 34px; }
 .admin-quick-access-intro h2 { font-size: 21px; }
 .admin-quick-access-intro p { margin-top: 3px; }
-.admin-shortcut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.admin-shortcut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .admin-shortcut-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 210px; padding: 22px; border: 1px solid rgba(79, 113, 133, .15); border-radius: 14px; color: var(--admin-ink); background: #fff; box-shadow: 0 8px 25px rgba(38, 59, 72, .045); text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .admin-shortcut-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, .55); box-shadow: 0 14px 30px rgba(38, 59, 72, .09); }
 .admin-shortcut-icon { display: grid; width: 40px; height: 40px; margin-bottom: 16px; place-items: center; border-radius: 11px; color: #8b711c; background: #fbf7e9; font-size: 22px; }
@@ -129,6 +129,9 @@
 .admin-dashboard-shell #rental-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; max-width: 900px; }
 .admin-dashboard-shell #rental-form .form-group, .admin-dashboard-shell #reservation-document-form .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .admin-dashboard-shell #rental-form label, .admin-dashboard-shell #reservation-document-form label { color: #425965; font-size: 13px; font-weight: 700; }
+.admin-dashboard-shell #reservation-document-form label.customer-entry-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.admin-dashboard-shell .customer-entry-indicator { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; color: #34745a; font-size: 11px; font-weight: 700; }
+.admin-dashboard-shell .customer-entry-indicator > span { width: 8px; height: 8px; border-radius: 50%; background: #39a56f; box-shadow: 0 0 0 3px rgba(57, 165, 111, .14); }
 .admin-dashboard-shell #rental-form input, .admin-dashboard-shell #rental-form select,
 .admin-dashboard-shell #reservation-document-form input, .admin-dashboard-shell #reservation-document-form select,
 .admin-dashboard-shell #reservation-document-form textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #d6e1e7; border-radius: 8px; color: #304651; background: #fff; font: 14px/1.4 var(--font-body, 'Lato', sans-serif); }
@@ -166,7 +169,6 @@
 @media (max-width: 900px) {
     .admin-sidebar { flex-basis: 235px; }
     .admin-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .admin-shortcut-card:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 680px) {

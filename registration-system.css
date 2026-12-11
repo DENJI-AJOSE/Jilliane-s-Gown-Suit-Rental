@@ -23,6 +23,9 @@
 .registration-history-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .registration-history-actions button { min-height: 36px !important; padding: 8px 13px !important; font-size: 12px !important; }
 .registration-history-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.registration-history-actions .reservation-history-delete { min-height: 36px; padding: 8px 13px; border: 1px solid #e7caca; border-radius: 8px; color: #974747; background: #fff8f8; font: 700 12px/1.2 var(--font-body, 'Lato', sans-serif); cursor: pointer; }
+.registration-history-actions .reservation-history-delete:hover { background: #fbeded; }
+.registration-history-actions .reservation-history-delete:disabled { opacity: .5; cursor: wait; }
 .registration-audit-details { margin-top: 13px; padding-top: 11px; border-top: 1px solid #e4ecef; color: var(--admin-blue-700); font-size: 12px; }
 .registration-audit-details summary { cursor: pointer; font-weight: 700; }
 .registration-audit-content { padding-top: 7px; }

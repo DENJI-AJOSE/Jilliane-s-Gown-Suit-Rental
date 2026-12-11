@@ -1,9 +1,9 @@
 (function () {
     'use strict';
 
-    const TEMPLATE_PATH = new URL('reservation-form-template.docx?v=20261211-2', document.baseURI).href;
+    const TEMPLATE_PATH = new URL('reservation-form-template.docx?v=20261211-4', document.baseURI).href;
     const DOCX_MIME_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    const TEMPLATE_TAG_PATTERN = /\{(?:registrationNumber|dateToday|name|address|cpNumber|fbAccount|item|specialNote|dateNeeded|reservationFee|pickupDate|returnDate|totalDue)\}/;
+    const TEMPLATE_TAG_PATTERN = /\{(?:registrationNumber|referenceNumber|dateToday|name|address|cpNumber|fbAccount|item|specialNote|dateNeeded|reservationFee|pickupDate|returnDate|totalDue)\}/;
 
     let generatedDocumentBlob = null;
     let activeRegistrationId = null;
@@ -110,7 +110,8 @@
         const doc = new Docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
         doc.render({
             ...data,
-            registrationNumber: `${window.JillianeRegistrationSystem.formatNumber(registrationNumber)}${copyMark}`
+            registrationNumber: `${window.JillianeRegistrationSystem.formatNumber(registrationNumber)}${copyMark}`,
+            referenceNumber: window.JillianeRegistrationSystem.formatNumber(registrationNumber)
         });
         const documentXml = doc.getZip().file('word/document.xml')?.asText() || '';
         if (TEMPLATE_TAG_PATTERN.test(documentXml)) throw new Error('The document still contains an unfilled template field. No file was generated.');
@@ -119,7 +120,7 @@
 
     function makeSafeFileName(name, registrationNumber) {
         const safeName = String(name || '').replace(/[<>:"/\\|?*\u0000-\u001F]/g, '').replace(/\s+/g, ' ').trim().slice(0, 70);
-        return `Registration ${window.JillianeRegistrationSystem.formatNumber(registrationNumber)}${safeName ? ` - ${safeName}` : ''}.docx`;
+        return `Ref#${window.JillianeRegistrationSystem.formatNumber(registrationNumber)}${safeName ? ` - ${safeName}` : ''}.docx`;
     }
 
     function downloadGeneratedDocument(name) {
@@ -183,8 +184,8 @@
             currentDownloadCount = 0;
             generationPending = false;
             const number = window.JillianeRegistrationSystem.formatNumber(activeRegistrationNumber);
-            setStatus(`Registration No. ${number} generated. Download the DOCX to print or save as PDF in Microsoft Word.`, 'success');
-            setModeMessage(record.version > 1 ? `Corrected version ${record.version} of Registration No. ${number}. The previous version is retained in Registration History.` : '');
+            setStatus(`Ref#${number} generated. Download the DOCX to print or save as PDF in Microsoft Word.`, 'success');
+            setModeMessage(record.version > 1 ? `Corrected version ${record.version} of Ref#${number}. The previous version is retained in Registration History.` : '');
             correctionMode = correctingCurrentRegistration;
             correctionRequestId = null;
             window.JillianeRegistrationSystem.refreshHistory();
@@ -193,7 +194,7 @@
             generatedDocumentBlob = null;
             document.getElementById('reservation-download-button').disabled = true;
             setStatus(error.message || 'The registration document could not be generated.', 'error');
-            if (activeRegistrationId) setModeMessage('The registration number is already saved. Use Registration History to reprint it after correcting the issue.', 'error');
+            if (activeRegistrationId) setModeMessage('The reference number is already saved. Use Registration History to reprint it after correcting the issue.', 'error');
             window.JillianeRegistrationSystem.refreshHistory();
         } finally {
             form.querySelectorAll('input, textarea').forEach(field => { field.disabled = false; });
@@ -216,7 +217,7 @@
                 await window.JillianeRegistrationSystem.markGenerated(activeRegistrationId, updated.version);
                 document.getElementById('reservation-download-button').disabled = false;
                 downloadGeneratedDocument(updated.data?.name || '');
-                setStatus(`Reprint of Registration No. ${window.JillianeRegistrationSystem.formatNumber(activeRegistrationNumber)} downloaded.`, 'success');
+                setStatus(`Reprint of Ref#${window.JillianeRegistrationSystem.formatNumber(activeRegistrationNumber)} downloaded.`, 'success');
                 window.JillianeRegistrationSystem.refreshHistory();
             } else {
                 await window.JillianeRegistrationSystem.markGenerated(activeRegistrationId, activeRegistrationRecord.version);
@@ -253,7 +254,7 @@
         currentDownloadCount = 0;
         pendingRequestId = null;
         putStoredDataInForm(record.data || {});
-        setModeMessage(`Correcting Registration No. ${window.JillianeRegistrationSystem.formatNumber(record.registration_number)}. Generate Document saves a new version under the same number.`);
+        setModeMessage(`Correcting Ref#${window.JillianeRegistrationSystem.formatNumber(record.registration_number)}. Generate Document saves a new version under the same number.`);
         setStatus('Update the renter information, then generate the corrected document.');
         document.getElementById('reservation-document-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
         document.getElementById('reservation-name').focus({ preventScroll: true });
@@ -268,14 +269,14 @@
         correctionRequestId = null;
         currentDownloadCount = 1;
         putStoredDataInForm(record.data || {});
-        setModeMessage(`Reprinting Registration No. ${window.JillianeRegistrationSystem.formatNumber(record.registration_number)}. Its number remains unchanged.`);
+        setModeMessage(`Reprinting Ref#${window.JillianeRegistrationSystem.formatNumber(record.registration_number)}. Its number remains unchanged.`);
         const templateBinary = await readTemplate();
         const copyMark = ` (REPRINTED COPY${record.version > 1 ? ` VERSION ${record.version}` : ''})`;
         generatedDocumentBlob = makeDocument(templateBinary, record.data || {}, activeRegistrationNumber, copyMark);
         await window.JillianeRegistrationSystem.markGenerated(activeRegistrationId, record.version);
         document.getElementById('reservation-download-button').disabled = false;
         downloadGeneratedDocument(record.data?.name || '');
-        setStatus(`Registration No. ${window.JillianeRegistrationSystem.formatNumber(activeRegistrationNumber)} reprinted and downloaded.`, 'success');
+        setStatus(`Ref#${window.JillianeRegistrationSystem.formatNumber(activeRegistrationNumber)} reprinted and downloaded.`, 'success');
         document.getElementById('reservation-document-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 

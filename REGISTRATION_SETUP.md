@@ -32,13 +32,15 @@ where email = 'admin@example.com';
 
 ## 3. Deploy the website files
 
-Publish `index.html`, `reservation-form.js`, `registration-system.js`, `registration-system.css`, and the updated `reservation-form-template.docx` together. Keep the existing DOCX libraries in `vendor/` and the existing Supabase configuration as they are. The SQL and this guide are setup material; they are not executed by GitHub Pages.
+Publish `index.html`, `admin-dashboard.js`, `admin-dashboard.css`, `reservation-form.js`, `registration-system.js`, `registration-system.css`, and the updated `reservation-form-template.docx` together. Keep the existing DOCX libraries in `vendor/` and the existing Supabase configuration as they are. The SQL and this guide are setup material; they are not executed by GitHub Pages.
+
+For the Reservation History delete button, run [`reservation-history-delete.sql`](reservation-history-delete.sql) once in the same Supabase SQL Editor after the main registration setup. This adds only a protected database function; it does not create tables or change rental data. Deleting a reservation permanently removes that reservation and its saved versions and audit entries. The reference number remains consumed and is never reused.
 
 ## Data and numbering behavior
 
 - The `create_registration` database function validates the required fields, reserves a sequence value, and inserts the registration under a unique request ID in one database transaction. Concurrent admins share this PostgreSQL sequence.
 - Renter form data, the assigning admin's user ID and email, status, timestamps, and reprint count are stored centrally. No DOCX file is uploaded to Supabase.
-- Correction snapshots and generated, corrected, voided, and reprinted actions are retained in their own tables. Tables have no browser delete or write grants; changes go through the protected RPC functions.
+- Correction snapshots and generated, corrected, voided, and reprinted actions are retained in their own tables. Tables have no browser delete or write grants; changes go through the protected RPC functions. An authorized admin can permanently delete an entire reservation and its linked history using the separate delete function.
 - Voiding requires a reason and never removes a row or returns its number to the sequence.
 - Reprinting logs the action and downloads the existing number with a `REPRINTED COPY` mark beside the number. Corrections keep the same number, retain the previous data version, and mark the document as a corrected version beside the number.
 - If number reservation succeeds but template loading or document creation fails, the number and renter record remain in history. The admin can reprint it after resolving the issue; the number is never reclaimed.
