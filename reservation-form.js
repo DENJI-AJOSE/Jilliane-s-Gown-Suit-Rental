@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const TEMPLATE_PATH = new URL('reservation-form-template.docx?v=20261211-4', document.baseURI).href;
+    const TEMPLATE_PATH = new URL('reservation-form-template.docx?v=20261211-5', document.baseURI).href;
     const DOCX_MIME_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
     const TEMPLATE_TAG_PATTERN = /\{(?:registrationNumber|referenceNumber|dateToday|name|address|cpNumber|fbAccount|item|specialNote|dateNeeded|reservationFee|pickupDate|returnDate|totalDue)\}/;
 
